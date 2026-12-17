@@ -28,17 +28,6 @@ button:active{background:#fff;color:#000}
 #msg:empty{display:none}
 .screen{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;background:rgba(10,10,12,.94);padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
 .screen.on{display:flex}
-.head{display:flex;gap:8px;margin-bottom:10px}
-input[type=search]{flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:14px;padding:0 14px;-webkit-user-select:text;user-select:text}
-#list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.ch{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px}
-.ch.cur{background:#fff;color:#000}
-.ch b{width:36px;text-align:right;font-size:14px;opacity:.6}
-.ch .logo{flex:1;min-width:0;display:flex;align-items:center;height:40px}
-.logo img{max-width:140px;height:100%;object-fit:contain;background:rgba(255,255,255,.88);border-radius:8px;padding:4px 8px}
-#name.logo{height:40px;display:flex;align-items:center;min-width:0}
-#title{align-items:center!important}
-.ch span{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pad,#start{align-items:center;justify-content:center;text-align:center;gap:14px}
 #typed{font-size:54px;font-weight:700;min-height:66px}
 #keys{display:grid;grid-template-columns:repeat(3,76px);gap:10px}
@@ -48,6 +37,29 @@ html{min-height:var(--h,100%)}
 video,#touch,.screen{bottom:auto;height:var(--h,100%)}
 #osd{bottom:calc(12px + env(safe-area-inset-bottom) - var(--gap,0px))}
 #start p{font-size:14px;opacity:.65;max-width:300px;line-height:1.5}
+
+/* Kính pha lê: không phủ màu, chỉ viền sáng và phản chiếu */
+.glass,button,.ch,input[type=search]{background:transparent;border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.18),0 4px 18px rgba(0,0,0,.18);text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.glass{-webkit-backdrop-filter:blur(3px) saturate(180%);backdrop-filter:blur(3px) saturate(180%)}
+button:active{background:rgba(255,255,255,.3);color:#fff}
+.screen{background:transparent;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#start{background:#000}
+#sheet{height:0;overflow:hidden;visibility:hidden;transition:height .38s cubic-bezier(.2,.8,.2,1),visibility .38s}
+#osd.open #sheet{visibility:visible;height:calc(var(--h,100vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 175px)}
+#inner{height:100%;display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+input[type=search]{flex:none;height:40px;width:100%;font:inherit;font-size:16px;color:#fff;border-radius:14px;padding:0 14px;outline:0;-webkit-user-select:text;user-select:text}
+input::placeholder{color:rgba(255,255,255,.7)}
+#list{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:68px;gap:8px;align-content:start}
+.ch{position:relative;display:flex;align-items:center;justify-content:center;padding:16px 5px 6px;border-radius:16px;text-align:center}
+.ch.cur{border:2px solid #fff;box-shadow:inset 0 0 14px rgba(255,255,255,.55),0 0 10px rgba(255,255,255,.4)}
+.ch b{position:absolute;top:3px;left:7px;font-size:11px}
+.ch .logo{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo img{height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 4px rgba(255,255,255,.45))}
+.ch .logo span{font-size:11px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#name.logo{height:40px;flex:1}
+#name.logo img{height:40px;max-width:160px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tools button{font-size:13px;padding:9px 4px}
 </style>
 </head>
 <body>
@@ -56,14 +68,14 @@ video,#touch,.screen{bottom:auto;height:var(--h,100%)}
 <div id="msg" class="glass"></div>
 <div id="osd" class="glass off">
   <div id="title"><span id="num"></span><div id="name" class="logo"></div></div>
+  <div id="sheet"><div id="inner">
+    <input type="search" id="q" placeholder="Tìm kênh">
+    <div id="list"></div>
+    <div class="tools"><button id="bReload">Tải lại danh sách</button><button id="bRestore">Khôi phục kênh đã xoá</button></div>
+  </div></div>
   <div class="row">
     <button id="bList">Kênh</button><button id="bPad">Số</button><button id="bPlay">Dừng</button><button id="bFill">Lấp đầy</button><button id="bFull">Phóng to</button>
   </div>
-</div>
-<div id="listScreen" class="screen">
-  <div class="head"><input type="search" id="q" placeholder="Tìm kênh"><button id="bClose">Đóng</button></div>
-  <div id="list"></div>
-  <div class="head" style="margin:10px 0 0"><button id="bReload" style="flex:1">Tải lại danh sách</button><button id="bRestore" style="flex:1">Khôi phục kênh đã xoá</button></div>
 </div>
 <div id="pad" class="screen"><div id="typed"></div><div id="keys"></div></div>
 <div id="start" class="screen on">
@@ -128,7 +140,8 @@ async function load(){
     return false;
   }
 }
-function showOsd(){$('osd').classList.remove('off');clearTimeout(osdT);osdT=setTimeout(()=>{if(!v.paused)$('osd').classList.add('off')},4000)}
+const isOpen=()=>$('osd').classList.contains('open');
+function showOsd(){$('osd').classList.remove('off');clearTimeout(osdT);if(!isOpen())osdT=setTimeout(()=>{if(!v.paused&&!isOpen())$('osd').classList.add('off')},4000)}
 function play(i){
   if(!list.length)return;
   cur=(i+list.length)%list.length;
@@ -168,6 +181,7 @@ t.addEventListener('pointercancel',()=>{clearTimeout(hold);held=false});
 t.addEventListener('pointerup',e=>{
   clearTimeout(hold);
   const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(isOpen()){closeList();return}
   if(held){removeCur();return}
   if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx))step(dy<0?1:-1);
   else if(Math.hypot(dx,dy)<12){$('osd').classList.contains('off')?showOsd():$('osd').classList.add('off')}
@@ -180,13 +194,16 @@ function render(){
     const d=document.createElement('div');d.className='ch'+(i===cur?' cur':'');
     const n=document.createElement('b');n.textContent=i+1;
     const l=document.createElement('div');l.className='logo';brand(l,c);
-    d.append(n,l);d.onclick=()=>{$('listScreen').classList.remove('on');fails=0;play(i)};
+    d.append(n,l);d.onclick=()=>{closeList();fails=0;play(i)};d.title=c.name;
     box.append(d);
   });
 }
-function openList(){$('listScreen').classList.add('on');render();const c=$('list').querySelector('.cur');if(c)c.scrollIntoView({block:'center'})}
-$('bList').onclick=openList;
-$('bClose').onclick=()=>$('listScreen').classList.remove('on');
+function openList(){
+  $('osd').classList.add('open');$('bList').textContent='Đóng';showOsd();render();
+  const c=$('list').querySelector('.cur');if(c)$('list').scrollTop=c.offsetTop-$('list').offsetTop-80;
+}
+function closeList(){$('q').blur();$('q').value='';$('osd').classList.remove('open');$('bList').textContent='Kênh';showOsd()}
+$('bList').onclick=()=>isOpen()?closeList():openList();
 $('q').oninput=render;
 $('bReload').onclick=async()=>{const u=list[cur]?.url;if(await load()){cur=Math.max(0,list.findIndex(c=>c.url===u));render();msg('Đã tải lại',2000)}};
 $('bRestore').onclick=()=>{const u=list[cur]?.url;removed=[];store.set('removed',removed);filter();cur=Math.max(0,list.findIndex(c=>c.url===u));render()};
