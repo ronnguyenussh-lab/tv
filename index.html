@@ -34,13 +34,19 @@ input[type=search]{flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;bac
 .ch{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px}
 .ch.cur{background:#fff;color:#000}
 .ch b{width:36px;text-align:right;font-size:14px;opacity:.6}
-.ch img,.ch i{width:48px;height:32px;object-fit:contain;flex:none}
-.ch span{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch .logo{flex:1;min-width:0;display:flex;align-items:center;height:40px}
+.logo img{max-width:140px;height:100%;object-fit:contain;background:rgba(255,255,255,.88);border-radius:8px;padding:4px 8px}
+#name.logo{height:40px;display:flex;align-items:center;min-width:0}
+#title{align-items:center!important}
+.ch span{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pad,#start{align-items:center;justify-content:center;text-align:center;gap:14px}
 #typed{font-size:54px;font-weight:700;min-height:66px}
 #keys{display:grid;grid-template-columns:repeat(3,76px);gap:10px}
 #keys button{height:54px;font-size:22px}
 #logo{width:96px;height:96px;border-radius:22px;border:1px solid #333}
+html{min-height:var(--h,100%)}
+video,#touch,.screen{bottom:auto;height:var(--h,100%)}
+#osd{bottom:calc(12px + env(safe-area-inset-bottom) - var(--gap,0px))}
 #start p{font-size:14px;opacity:.65;max-width:300px;line-height:1.5}
 </style>
 </head>
@@ -49,7 +55,7 @@ input[type=search]{flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;bac
 <div id="touch"></div>
 <div id="msg" class="glass"></div>
 <div id="osd" class="glass off">
-  <div id="title"><span id="num"></span><span id="name"></span></div>
+  <div id="title"><span id="num"></span><div id="name" class="logo"></div></div>
   <div class="row">
     <button id="bList">Kênh</button><button id="bPad">Số</button><button id="bPlay">Dừng</button><button id="bFill">Lấp đầy</button><button id="bFull">Phóng to</button>
   </div>
@@ -69,6 +75,14 @@ input[type=search]{flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;bac
 <script>
 const SRC='https://iptv-org.github.io/iptv/languages/vie.m3u';
 const $=id=>document.getElementById(id), v=$('v');
+// iPhone "Thêm vào MH chính": khung trang bị hụt ở đáy, nên lấy chiều cao thật của màn hình
+function fit(){
+  if(!navigator.standalone)return;
+  const a=screen.width,b=screen.height,h=matchMedia('(orientation:portrait)').matches?Math.max(a,b):Math.min(a,b);
+  const r=document.documentElement.style;
+  r.setProperty('--h',h+'px');r.setProperty('--gap',Math.max(0,h-innerHeight)+'px');
+}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,300));fit();
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('tv_'+k))??d}catch(e){return d}},set(k,x){try{localStorage.setItem('tv_'+k,JSON.stringify(x))}catch(e){}}};
 let all=[],list=[],cur=0,removed=store.get('removed',[]),fails=0,dir=1,osdT,msgT,waitT;
 
@@ -83,6 +97,12 @@ function parse(t){
     }else if(c&&line&&!line.startsWith('#')){c.url=line;out.push(c);c=null}
   }
   return out;
+}
+// Hiện logo kênh; kênh không có logo hoặc logo lỗi thì hiện tên
+function brand(el,c){
+  const text=()=>{const s=document.createElement('span');s.textContent=c.name;el.replaceChildren(s)};
+  if(!c.logo){text();return}
+  const im=document.createElement('img');im.alt=c.name;im.loading='lazy';im.onerror=text;im.src=c.logo;el.replaceChildren(im);
 }
 function msg(t,ms){$('msg').textContent=t;clearTimeout(msgT);if(ms)msgT=setTimeout(()=>$('msg').textContent='',ms)}
 function filter(){list=all.filter(c=>!removed.includes(c.url))}
@@ -113,7 +133,7 @@ function play(i){
   if(!list.length)return;
   cur=(i+list.length)%list.length;
   const c=list[cur];
-  $('num').textContent=cur+1;$('name').textContent=c.name;
+  $('num').textContent=cur+1;brand($('name'),c);
   store.set('last',c.url);
   clearTimeout(waitT);msg('Đang tải '+c.name+'…');
   v.src=c.url;
@@ -159,9 +179,8 @@ function render(){
     if(q&&!c.name.toLowerCase().includes(q))return;
     const d=document.createElement('div');d.className='ch'+(i===cur?' cur':'');
     const n=document.createElement('b');n.textContent=i+1;
-    const im=document.createElement(c.logo?'img':'i');if(c.logo){im.src=c.logo;im.loading='lazy';im.onerror=()=>im.style.visibility='hidden'}
-    const s=document.createElement('span');s.textContent=c.name;
-    d.append(n,im,s);d.onclick=()=>{$('listScreen').classList.remove('on');fails=0;play(i)};
+    const l=document.createElement('div');l.className='logo';brand(l,c);
+    d.append(n,l);d.onclick=()=>{$('listScreen').classList.remove('on');fails=0;play(i)};
     box.append(d);
   });
 }
