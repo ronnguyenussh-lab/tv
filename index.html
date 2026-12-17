@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TV">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>TV</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#000;color:#fff;font-family:-apple-system,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+video{position:fixed;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none}
+video.fill{object-fit:cover}
+#touch{position:fixed;inset:0;touch-action:none}
+.glass{background:rgba(40,40,45,.65);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(255,255,255,.14)}
+button{font:inherit;color:inherit;border:0;background:rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:600}
+button:active{background:#fff;color:#000}
+#osd{position:fixed;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));border-radius:22px;padding:14px;transition:opacity .3s,transform .3s}
+#osd.off{opacity:0;transform:translateY(20px);pointer-events:none}
+#title{display:flex;gap:10px;align-items:baseline;margin-bottom:12px}
+#num{font-size:30px;font-weight:700}
+#name{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.row button{padding:11px 0;font-size:14px}
+#msg{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:9px 16px;border-radius:20px;font-size:14px;max-width:90%;text-align:center;pointer-events:none}
+#msg:empty{display:none}
+.screen{position:fixed;inset:0;z-index:5;display:none;flex-direction:column;background:rgba(10,10,12,.94);padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+.screen.on{display:flex}
+.head{display:flex;gap:8px;margin-bottom:10px}
+input[type=search]{flex:1;min-width:0;font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:14px;padding:0 14px;-webkit-user-select:text;user-select:text}
+#list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.ch{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px}
+.ch.cur{background:#fff;color:#000}
+.ch b{width:36px;text-align:right;font-size:14px;opacity:.6}
+.ch img,.ch i{width:48px;height:32px;object-fit:contain;flex:none}
+.ch span{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pad,#start{align-items:center;justify-content:center;text-align:center;gap:14px}
+#typed{font-size:54px;font-weight:700;min-height:66px}
+#keys{display:grid;grid-template-columns:repeat(3,76px);gap:10px}
+#keys button{height:54px;font-size:22px}
+#logo{width:96px;height:96px;border-radius:22px;border:1px solid #333}
+#start p{font-size:14px;opacity:.65;max-width:300px;line-height:1.5}
+</style>
+</head>
+<body>
+<video id="v" playsinline webkit-playsinline x-webkit-airplay="allow"></video>
+<div id="touch"></div>
+<div id="msg" class="glass"></div>
+<div id="osd" class="glass off">
+  <div id="title"><span id="num"></span><span id="name"></span></div>
+  <div class="row">
+    <button id="bList">Kênh</button><button id="bPad">Số</button><button id="bPlay">Dừng</button><button id="bFill">Lấp đầy</button><button id="bFull">Phóng to</button>
+  </div>
+</div>
+<div id="listScreen" class="screen">
+  <div class="head"><input type="search" id="q" placeholder="Tìm kênh"><button id="bClose">Đóng</button></div>
+  <div id="list"></div>
+  <div class="head" style="margin:10px 0 0"><button id="bReload" style="flex:1">Tải lại danh sách</button><button id="bRestore" style="flex:1">Khôi phục kênh đã xoá</button></div>
+</div>
+<div id="pad" class="screen"><div id="typed"></div><div id="keys"></div></div>
+<div id="start" class="screen on">
+  <img id="logo" src="data:image/png;base64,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" alt="TV">
+  <button id="bStart" disabled>Đang tải kênh…</button>
+  <p>Vuốt lên/xuống: đổi kênh<br>Chạm: hiện điều khiển<br>Nhấn giữ: xoá kênh</p>
+  <label id="fileBox" style="display:none;font-size:14px">Chọn file .m3u: <input type="file" id="file"></label>
+</div>
+<script>
+const SRC='https://iptv-org.github.io/iptv/languages/vie.m3u';
+const $=id=>document.getElementById(id), v=$('v');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('tv_'+k))??d}catch(e){return d}},set(k,x){try{localStorage.setItem('tv_'+k,JSON.stringify(x))}catch(e){}}};
+let all=[],list=[],cur=0,removed=store.get('removed',[]),fails=0,dir=1,osdT,msgT,waitT;
+
+function parse(t){
+  const out=[];let c=null;
+  for(let line of t.split(/\r?\n/)){
+    line=line.trim();
+    if(line.startsWith('#EXTINF')){
+      const logo=(line.match(/tvg-logo="([^"]*)"/)||[])[1]||'';
+      const bare=line.replace(/="[^"]*"/g,'');
+      c={name:bare.slice(bare.indexOf(',')+1).trim()||'Kênh',logo};
+    }else if(c&&line&&!line.startsWith('#')){c.url=line;out.push(c);c=null}
+  }
+  return out;
+}
+function msg(t,ms){$('msg').textContent=t;clearTimeout(msgT);if(ms)msgT=setTimeout(()=>$('msg').textContent='',ms)}
+function filter(){list=all.filter(c=>!removed.includes(c.url))}
+function ready(){
+  filter();
+  const last=list.findIndex(c=>c.url===store.get('last',''));
+  cur=Math.max(0,last);
+  $('bStart').disabled=!list.length;
+  $('bStart').textContent=list.length?'▶ Xem TV ('+list.length+' kênh)':'Không còn kênh nào';
+  if(!list.length&&all.length){removed=[];store.set('removed',removed);ready()}
+}
+async function load(){
+  try{
+    const r=await fetch(SRC,{cache:'no-cache'});
+    if(!r.ok)throw 0;
+    const t=await r.text(),p=parse(t);
+    if(!p.length)throw 0;
+    all=p;store.set('m3u',t);ready();return true;
+  }catch(e){
+    all=parse(store.get('m3u',''));
+    if(all.length){ready();msg('Không tải được, dùng danh sách đã lưu',3000)}
+    else{$('bStart').textContent='Không tải được danh sách';$('fileBox').style.display='block'}
+    return false;
+  }
+}
+function showOsd(){$('osd').classList.remove('off');clearTimeout(osdT);osdT=setTimeout(()=>{if(!v.paused)$('osd').classList.add('off')},4000)}
+function play(i){
+  if(!list.length)return;
+  cur=(i+list.length)%list.length;
+  const c=list[cur];
+  $('num').textContent=cur+1;$('name').textContent=c.name;
+  store.set('last',c.url);
+  clearTimeout(waitT);msg('Đang tải '+c.name+'…');
+  v.src=c.url;
+  v.play().catch(e=>{if(e.name==='NotAllowedError'){msg('Bấm "Phát" để xem');showOsd()}});
+  waitT=setTimeout(failed,15000);
+  showOsd();
+}
+function step(d){dir=d;fails=0;play(cur+d)}
+function failed(){
+  clearTimeout(waitT);
+  if(v.paused&&v.readyState>2)return;
+  if(++fails>=5){msg('Nhiều kênh không phát được. Vuốt để thử tiếp.');return}
+  msg('Kênh lỗi, chuyển kênh khác…');
+  waitT=setTimeout(()=>play(cur+dir),1200);
+}
+v.addEventListener('playing',()=>{clearTimeout(waitT);fails=0;msg('');showOsd()});
+v.addEventListener('error',()=>{if(v.getAttribute('src'))failed()});
+v.addEventListener('play',()=>$('bPlay').textContent='Dừng');
+v.addEventListener('pause',()=>$('bPlay').textContent='Phát');
+
+function removeCur(){
+  const c=list[cur];if(!c)return;
+  if(!confirm('Xoá kênh "'+c.name+'"?'))return;
+  removed.push(c.url);store.set('removed',removed);filter();
+  if(list.length)play(cur);else{v.removeAttribute('src');v.load();msg('Đã xoá hết kênh');openList()}
+}
+let sx,sy,hold,held;
+const t=$('touch');
+t.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;held=false;t.setPointerCapture(e.pointerId);hold=setTimeout(()=>{held=true},700)});
+t.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>12){clearTimeout(hold);held=false}});
+t.addEventListener('pointercancel',()=>{clearTimeout(hold);held=false});
+t.addEventListener('pointerup',e=>{
+  clearTimeout(hold);
+  const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(held){removeCur();return}
+  if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx))step(dy<0?1:-1);
+  else if(Math.hypot(dx,dy)<12){$('osd').classList.contains('off')?showOsd():$('osd').classList.add('off')}
+});
+
+function render(){
+  const q=$('q').value.toLowerCase(),box=$('list');box.textContent='';
+  list.forEach((c,i)=>{
+    if(q&&!c.name.toLowerCase().includes(q))return;
+    const d=document.createElement('div');d.className='ch'+(i===cur?' cur':'');
+    const n=document.createElement('b');n.textContent=i+1;
+    const im=document.createElement(c.logo?'img':'i');if(c.logo){im.src=c.logo;im.loading='lazy';im.onerror=()=>im.style.visibility='hidden'}
+    const s=document.createElement('span');s.textContent=c.name;
+    d.append(n,im,s);d.onclick=()=>{$('listScreen').classList.remove('on');fails=0;play(i)};
+    box.append(d);
+  });
+}
+function openList(){$('listScreen').classList.add('on');render();const c=$('list').querySelector('.cur');if(c)c.scrollIntoView({block:'center'})}
+$('bList').onclick=openList;
+$('bClose').onclick=()=>$('listScreen').classList.remove('on');
+$('q').oninput=render;
+$('bReload').onclick=async()=>{const u=list[cur]?.url;if(await load()){cur=Math.max(0,list.findIndex(c=>c.url===u));render();msg('Đã tải lại',2000)}};
+$('bRestore').onclick=()=>{const u=list[cur]?.url;removed=[];store.set('removed',removed);filter();cur=Math.max(0,list.findIndex(c=>c.url===u));render()};
+
+let typed='',padT;
+function goTyped(){clearTimeout(padT);const n=+typed;$('pad').classList.remove('on');if(n>=1&&n<=list.length){fails=0;play(n-1)}else if(typed)msg('Không có kênh '+typed,2000)}
+['1','2','3','4','5','6','7','8','9','Đóng','0','OK'].forEach(k=>{
+  const b=document.createElement('button');b.textContent=k;
+  b.onclick=()=>{
+    clearTimeout(padT);
+    if(k==='Đóng'){$('pad').classList.remove('on');return}
+    if(k==='OK'){goTyped();return}
+    typed=(typed+k).slice(-3);$('typed').textContent=typed;padT=setTimeout(goTyped,typed.length===3?600:2500);
+  };
+  $('keys').append(b);
+});
+$('bPad').onclick=()=>{typed='';$('typed').textContent='';$('pad').classList.add('on')};
+$('bPlay').onclick=()=>{v.paused?v.play().catch(()=>{}):v.pause();clearTimeout(waitT);showOsd()};
+$('bFill').onclick=()=>{$('bFill').textContent=v.classList.toggle('fill')?'Vừa khung':'Lấp đầy';showOsd()};
+$('bFull').onclick=()=>{if(v.webkitEnterFullscreen&&v.readyState>0)v.webkitEnterFullscreen();else if(v.requestFullscreen)v.requestFullscreen();else msg('Chờ kênh phát rồi thử lại',2000)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowUp')step(1);if(e.key==='ArrowDown')step(-1)});
+$('bStart').onclick=()=>{$('start').classList.remove('on');play(cur)};
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const x=await f.text();all=parse(x);if(all.length){store.set('m3u',x);ready()}};
+load();
+</script>
+</body>
+</html>
