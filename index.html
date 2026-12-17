@@ -64,11 +64,11 @@ input::placeholder{color:rgba(255,255,255,.7)}
 .row button{font-size:13px}
 #bAlt{position:fixed;left:50%;top:40%;transform:translateX(-50%);white-space:nowrap;display:none;padding:16px 22px}
 #bAlt.on{display:block}
-#bug{position:fixed;top:calc(env(safe-area-inset-top) + 56px);right:calc(18px + env(safe-area-inset-right));height:40px;display:flex;align-items:center;pointer-events:none;opacity:.9}
+#bug{position:fixed;top:calc(env(safe-area-inset-top) + 56px);right:calc(18px + env(safe-area-inset-right));height:32px;display:flex;align-items:center;pointer-events:none;opacity:.9}
 #bug.hide{display:none}
 #bug:has(~ #osd.open){visibility:hidden}
-#bug img{height:40px;max-width:120px}
-#bug span{font-size:13px;font-weight:700;text-shadow:0 1px 3px #000;max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#bug img{height:32px;max-width:96px}
+#bug span{font-size:11px;font-weight:700;text-shadow:0 1px 3px #000;max-width:128px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .row{grid-template-columns:repeat(4,minmax(0,1fr))}
 #osd.open #sheet{height:calc(var(--h,100vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 225px)}
 </style>
