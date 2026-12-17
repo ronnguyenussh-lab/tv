@@ -64,11 +64,19 @@ input::placeholder{color:rgba(255,255,255,.7)}
 .row button{font-size:13px}
 #bAlt{position:fixed;left:50%;top:40%;transform:translateX(-50%);white-space:nowrap;display:none;padding:16px 22px}
 #bAlt.on{display:block}
+#bug{position:fixed;top:calc(env(safe-area-inset-top) + 56px);right:calc(18px + env(safe-area-inset-right));height:40px;display:flex;align-items:center;pointer-events:none;opacity:.9}
+#bug.hide{display:none}
+#bug:has(~ #osd.open){visibility:hidden}
+#bug img{height:40px;max-width:120px}
+#bug span{font-size:13px;font-weight:700;text-shadow:0 1px 3px #000;max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row{grid-template-columns:repeat(4,minmax(0,1fr))}
+#osd.open #sheet{height:calc(var(--h,100vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 225px)}
 </style>
 </head>
 <body>
 <video id="v" playsinline webkit-playsinline x-webkit-airplay="allow"></video>
 <div id="touch"></div>
+<div id="bug" class="logo"></div>
 <div id="msg" class="glass"></div>
 <div id="osd" class="glass off">
   <div id="title"><span id="num"></span><div id="name" class="logo"></div></div>
@@ -78,7 +86,7 @@ input::placeholder{color:rgba(255,255,255,.7)}
     <div class="tools"><button id="bReload">Tải lại danh sách</button><button id="bRestore">Khôi phục kênh đã xoá</button></div>
   </div></div>
   <div class="row">
-    <button id="bList">Kênh</button><button id="bPad">Số</button><button id="bPlay">Dừng</button><button id="bFill">Lấp đầy</button><button id="bFull">Phóng to</button><button id="bVlc">VLC</button>
+    <button id="bList">Kênh</button><button id="bPad">Số</button><button id="bPlay">Dừng</button><button id="bFill">Lấp đầy</button><button id="bFull">Phóng to</button><button id="bVlc">VLC</button><button id="bLogo"></button>
   </div>
 </div>
 <button id="bAlt" class="glass">▶ Mở kênh này bằng VLC</button>
@@ -151,7 +159,7 @@ function play(i){
   if(!list.length)return;
   cur=(i+list.length)%list.length;
   const c=list[cur];
-  $('num').textContent=cur+1;brand($('name'),c);
+  $('num').textContent=cur+1;brand($('name'),c);brand($('bug'),c);
   store.set('last',c.url);
   clearTimeout(waitT);$('bAlt').classList.remove('on');msg('Đang tải '+c.name+'…');
   v.src=c.url;
@@ -170,6 +178,10 @@ function openVlc(){
   clearTimeout(waitT);v.pause();
   location.href='vlc-x-callback://x-callback-url/stream?url='+encodeURIComponent(c.url);
 }
+let logoOn=store.get('logo',true);
+function showLogo(){$('bug').classList.toggle('hide',!logoOn);$('bLogo').textContent=logoOn?'Logo: Bật':'Logo: Tắt'}
+$('bLogo').onclick=()=>{logoOn=!logoOn;store.set('logo',logoOn);showLogo();showOsd()};
+showLogo();
 $('bVlc').onclick=$('bAlt').onclick=openVlc;
 v.addEventListener('playing',()=>{clearTimeout(waitT);msg('');$('bAlt').classList.remove('on');showOsd()});
 v.addEventListener('error',()=>{if(v.getAttribute('src'))failed()});
